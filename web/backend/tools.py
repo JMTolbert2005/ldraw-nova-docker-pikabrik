@@ -102,11 +102,16 @@ async def _run_and_collect(ctx: ToolContext, argv: list[str], timeout: int) -> T
 
 async def run_command(ctx: ToolContext, argv: list[str], timeout: int) -> sandbox.RunResult:
     env = toolkit.environment()
-    key = environment_config.snapshot().get("TYPESAFE_API_KEY", "")
+    configured = environment_config.snapshot()
+    key = configured.get("TYPESAFE_API_KEY", "")
     if key:
         env["TYPESAFE_API_KEY"] = key
+    # my-parts import reads set part lists from Rebrickable.
+    rebrickable = configured.get("REBRICKABLE_API_KEY", "")
+    if rebrickable:
+        env["REBRICKABLE_API_KEY"] = rebrickable
     return await sandbox.run(argv, toolkit.workspace(ctx.store, ctx.chat_id), timeout=max(1, min(timeout, 1800)),
-                             env_extra=env, secrets=(key,),
+                             env_extra=env, secrets=(key, rebrickable),
                              on_output=lambda channel, text: ctx.emit("tool_output", {"channel": channel, "delta": text}))
 
 

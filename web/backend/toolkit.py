@@ -51,10 +51,19 @@ def workspace(store, chat_id: str) -> Path:
     return cwd
 
 
+def inventory_file() -> Path:
+    """The user's owned-parts inventory, shared by every chat (host: data/my-parts/)."""
+    folder = settings.DATA_DIR / "my-parts"
+    folder.mkdir(parents=True, exist_ok=True)
+    sandbox.give_to_agent(folder)
+    return folder / "inventory.json"
+
+
 def environment() -> dict[str, str]:
     source = root()
     env = environment_config.snapshot()
     return {
+        "LDRAW_NOVA_INVENTORY": str(inventory_file()),
         "PATH": f"{source / '.venv/bin'}:{sandbox.SCRIPTS_DIR}:/usr/local/bin:/usr/bin:/bin",
         # Avoid the backend's old ldraw.py shadowing pyldraw3's `ldraw` package.
         "PYTHONPATH": f"{source}:/app",

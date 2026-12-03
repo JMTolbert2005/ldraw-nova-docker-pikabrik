@@ -164,6 +164,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends socat \
 # poppler-utils (pdftotext, pdfinfo, pdftoppm, ...), ripgrep (rg), git.
 RUN apt-get update && apt-get install -y --no-install-recommends poppler-utils ripgrep git \
     && rm -rf /var/lib/apt/lists/*
+# Fonts for the PDF building instructions (ldraw-agent instructions).
+RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core \
+    && rm -rf /var/lib/apt/lists/*
 
 # --- uv, and Python 3.14 managed by it (jev-rerank, and tools to come) ---------
 # https://github.com/astral-sh/uv — pinned release, checksum-verified. Python

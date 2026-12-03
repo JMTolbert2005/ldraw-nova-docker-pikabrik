@@ -9,3 +9,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# The owned-parts inventory (my-parts), personal to this install
+data/my-parts/
