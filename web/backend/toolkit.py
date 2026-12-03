@@ -11,12 +11,15 @@ import environment_config
 # Mandatory, category-independent foundations. Supply these in full before the
 # first model call; partial tool reads were skipping design and review rules.
 # Subject-specific guides and the CLI reference remain available through tools.
+# The current builder's entry point (instructions.md only points to it) and
+# the cards it requires before the first placement.
 BUILDER_GUIDES = (
-    "docs/agent/ldraw-reference.md",
-    "docs/agent/geometry.md",
-    "docs/agent/visual-design.md",
-    "docs/agent/reference-discovery.md",
-    "docs/agent/validation.md",
+    "AGENTS.md",
+    "docs/agent/cards/plan.md",
+    "docs/agent/cards/snot.md",
+    "docs/agent/cards/checks.md",
+    "docs/agent/cards/review.md",
+    "docs/agent/cards/my-parts.md",
 )
 
 
