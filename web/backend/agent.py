@@ -376,8 +376,11 @@ async def _run_turn(store: ChatStore, run: Run, entry: dict) -> None:
         save({"role": "assistant", "_ui_only": True, "_notice": True, "content": "Stopped."})
         raise
     except Exception as exc:  # noqa: BLE001 - provider/auth/network errors end the turn, not the chat
-        log.warning("turn failed for chat %s: %s", chat_id, exc.__class__.__name__)
+        log.warning("turn failed for chat %s: %s", chat_id, exc.__class__.__name__, exc_info=True)
         message = str(exc) if isinstance(exc, ValueError) else f"{exc.__class__.__name__}: Provider request failed. Check login, model access and settings."
+        if isinstance(exc, OSError) and getattr(exc, "filename", None):
+            # A missing file or program is a setup problem, not a provider one: name it.
+            message = f"{exc.__class__.__name__}: {exc.strerror or 'not found'}: {exc.filename}"
         save({"role": "assistant", "_ui_only": True, "_error": True, "content": message})
         run.emit("turn_error", {"message": message})   # not "error": EventSource reserves it
     finally:
